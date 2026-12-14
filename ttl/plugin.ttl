@@ -1,0 +1,82 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#>.
+@prefix doap: <http://usefulinc.com/ns/doap#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix mod: <http://moddevices.com/ns/modgui#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<https://github.com/valentingregoire/namp.lv2> a lv2:Plugin, lv2:UtilityPlugin;
+  doap:name "namp";
+  doap:developer [
+    foaf:name "Valentin Grégoire";
+    foaf:homepage <https://github.com/valentingregoire>;
+  ];
+  doap:maintainer [
+    foaf:name "Valentin Grégoire";
+    foaf:homepage <https://github.com/valentingregoire>;
+  ];
+  rdfs:comment """
+The namp plugin allows you to dynamically load a folder of nam profiles and let them act as an amp.
+""";
+  doap:license <GPL>;
+  lv2:minorVersion 1;
+  lv2:microVersion 3;
+  lv2:port [
+    a lv2:AudioPort, lv2:InputPort;
+    lv2:index 0;
+    lv2:symbol "In";
+    lv2:name "In";
+  ], [
+    a lv2:AudioPort, lv2:OutputPort;
+    lv2:index 1;
+    lv2:symbol "Out1";
+    lv2:name "Out 1";
+  ], [
+    a lv2:AudioPort, lv2:OutputPort;
+    lv2:index 2;
+    lv2:symbol "Out2";
+    lv2:name "Out 2";
+  ], [
+    a lv2:AudioPort, lv2:OutputPort;
+    lv2:index 3;
+    lv2:symbol "Out3";
+    lv2:name "Out 3";
+  ], [
+    a lv2:AudioPort, lv2:OutputPort;
+    lv2:index 4;
+    lv2:symbol "Out4";
+    lv2:name "Out 4";
+  ], [
+    a lv2:ControlPort, lv2:InputPort;
+    lv2:index 5;
+    lv2:symbol "active_channel";
+    lv2:name "Channel";
+    lv2:portProperty lv2:integer;
+    lv2:default 1;
+    lv2:minimum 1;
+    lv2:maximum 4;
+    lv2:scalePoint [
+      rdfs:label "Channel 1";
+      rdf:value 1;
+    ];
+    lv2:scalePoint [
+      rdfs:label "Channel 2";
+      rdf:value 2;
+    ];
+    lv2:scalePoint [
+      rdfs:label "Channel 3";
+      rdf:value 3;
+    ];
+    lv2:scalePoint [
+      rdfs:label "Channel 4";
+      rdf:value 4;
+    ];
+  ];
+  mod:gui [
+    mod:resourcesDirectory <modgui>;
+    mod:iconTemplate <modgui/SwitchBox_1-4.html>;
+    mod:stylesheet <modgui/SwitchBox_1-4.css>;
+    mod:screenshot <modgui/SwitchBox_1-4.png>;
+    mod:thumbnail <modgui/SwitchBox_1-4-thumb.png>;
+  ].
+
